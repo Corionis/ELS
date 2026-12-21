@@ -3,10 +3,37 @@
 
 ## Bugs
 
- * Switching Users Enabled bug not resetting Menu or User options
- * Test Library, New on all platforms
+ * Back/Forward not selecting correct item in tree
+
+* Make Libraries a dialog again? Add as top item in File? Remove Browser & Libraries tabs??
+* Email template To is wrong; With dynamic remote Subscriber because there's no User sent
+    * In Tools, email, Template
+
+ * Preferences - When changing tab position switch to Browser - If Libraries is not made a dialog
+ * Preferences - Switching Users Enabled not resetting Menu or User options
+   * The state of User must be updated
+   * When enabled logins must be done
+
+ * main line 1150 How can it be started without a Subscriber?
+
+ * Add "Are you sure you want to exit?" dialog on manual exit points
+   * Add Preference, Behavior option
+
+ * Refresh from root of tree should work but it doesn't - Would require reloading repository
+ * Can something like "isBeingEdited" be sensed in text fields - so tab is not needed?
+
+ * Docs: Say "may be applied to ..." but that is a Task Origin. Say so.
+
+ * Add password option to archive of config files during invite?
+   * Have auto-generate option for password
 
 ## Work
+
+* Test Library, New on all platforms
+
+* TEST Nav w/ Users and Sub without - RockPlex version too old
+
+* Test Windows Launcher and batch from installed directory
 
 * Go through all email providers and try OAuth2 again.
 
@@ -15,14 +42,21 @@
 * SCRUB internal docs. Cover dialog details but NOT how-to and concepts. Write that in te Wiki and provide links in internals.
 
 * Update website:
+    * Clarify types of downloads; Debian, Intel, etc.
     * Reword intro for SEO
     * Discuss the fact the Publisher and Subscriber can switch roles
         * And what parts of the Library file are used for each role
     * Drawings:
         * Remove Hint Server path to Subscriber
         * Add diagram explaining Host & Listen with NAT and firewall
+    * Features: List Hints, Whitelist/Blacklist, email servers, templates, etc.
+    * The NEW screenshots
+      * For MacOS pull app away from menu bar
+    * Change Linux tar button to Debian
+
 
 * Update Wiki:
+    * Command line -C should be defined before any file specification
     * Add Whitelist/Blacklist discussion to Communications, especially for persistent listeners
     * Add Security page to cover the optional layers
     * Add User-level security page

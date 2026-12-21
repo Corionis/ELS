@@ -841,9 +841,9 @@ public class OperationsUI extends AbstractToolDialog
         // See OperationsTool.Cards
 
         // privileges : options
-        if (context.publisherUser.isAdvanced() || context.publisherUser.isAdmin())
+        if (!context.preferences.isUsersEnabled() || context.publisherUser.isAdvanced() || context.publisherUser.isAdmin())
         {
-            if (context.preferences.isShowDevOptions() && context.publisherUser.isAdmin())
+            if (context.preferences.isShowDevOptions() && (!context.preferences.isUsersEnabled() || context.publisherUser.isAdmin()))
                 modes = new Mode[6];
             else
                 modes = new Mode[5];
@@ -857,9 +857,9 @@ public class OperationsUI extends AbstractToolDialog
         modes[i++] = new Mode(context.cfg.gs("OperationsUI.mode.hintServer"), OperationsTool.Cards.HintServer, OperationsTool.Operations.StatusServer);
 
         // privileges : options
-        if (context.publisherUser.isAdvanced() || context.publisherUser.isAdmin())
+        if (!context.preferences.isUsersEnabled() || context.publisherUser.isAdvanced() || context.publisherUser.isAdmin())
         {
-            if (context.preferences.isShowDevOptions() && context.publisherUser.isAdmin())
+            if (context.preferences.isShowDevOptions() && (!context.preferences.isUsersEnabled() || context.publisherUser.isAdmin()))
                 modes[i++] = new Mode(context.cfg.gs("OperationsUI.mode.publisherTerminal"), OperationsTool.Cards.Terminal, OperationsTool.Operations.PublisherManual);
             modes[i++] = new Mode(context.cfg.gs("OperationsUI.mode.hintForceQuit"), OperationsTool.Cards.StatusQuit, OperationsTool.Operations.StatusServerQuit);
             modes[i++] = new Mode(context.cfg.gs("OperationsUI.mode.subscriberForceQuit"), OperationsTool.Cards.SubscriberQuit, OperationsTool.Operations.SubscriberListenerQuit);

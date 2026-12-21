@@ -40,7 +40,6 @@ public class EmailTemplates extends JDialog
     private Logger logger = LogManager.getLogger("applog");
     private Window owner;
     private Repository repo = null;
-    private Template startTemplate = null;
     private User startUser = null;
 
     public EmailTemplates(Window owner, Context context)
@@ -50,7 +49,6 @@ public class EmailTemplates extends JDialog
         this.context = context;
         initComponents();
         initialize();
-        this.startTemplate = null;
         this.startUser = null;
     }
 
@@ -255,6 +253,12 @@ public class EmailTemplates extends JDialog
 
     private void actionPreviewClicked(ActionEvent e)
     {
+        if (repo == null)
+        {
+            // get the base repository for the user because context.subscriberRepo user is the Publisher
+            if (context.subscriberRepo != null)
+                repo = context.libraries.findRepo(context.subscriberRepo.getLibraries().key);
+        }
         String text = currentTemplate.getFormattedText(editorPane.getText(), repo);
         currentTemplate.setContext(context);
         EmailPreview preview = new EmailPreview(this, this, context, text, currentTemplate.getFormat(),
@@ -601,11 +605,11 @@ public class EmailTemplates extends JDialog
     /**
      * Set the desired Template for User
      *
-     * @param template
+     * @param template Desired template
+     * @param repo Repository of User
      */
     public void setStart(Template template, Repository repo)
     {
-        this.startTemplate = template;
         this.repo  = repo;
         this.startUser = repo.getUser();
         for (int i  = 0; i < emailTemplatesModel.getRowCount(); i++)

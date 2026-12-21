@@ -63,7 +63,7 @@ public class Configuration
     private boolean debugSet = false;
     private int dryRun = -1;
     private int duplicateCheck = -1;
-    private String  emailServer = "";
+    private String emailServer = "";
     private int emptyDirectoryCheck = -1;
     private String exportCollectionFilename = "";
     private String exportTextFilename = "";
@@ -245,6 +245,34 @@ public class Configuration
     }
 
     /**
+     * Make sure -C [directory] is specified, use default ~/.els if not
+     * @param args Command line arguments
+     * @return String[] Command line arguments with possible -C [directory] as first two
+     */
+    private String[] checkForWorkingDirectory(String[] args)
+    {
+        boolean foundDashC = false;
+        for (int i = 0; i < args.length; ++i)
+        {
+            if (args[i].equals("-C") || args[i].equals("--config"))
+            {
+                foundDashC = true;
+                break;
+            }
+        }
+
+        if (!foundDashC)
+        {
+            originalArgs = new String[args.length + 2];
+            originalArgs[0] = "-C";
+            originalArgs[1] = getDefaultWorkingDirectory();
+            System.arraycopy(args, 0, originalArgs, 2, args.length);
+            args = originalArgs;
+        }
+        return args;
+    }
+
+    /**
      * Configure the logging configuration
      * <br/>
      * Sets the logFullPath and logPath based on configuration.
@@ -295,7 +323,7 @@ public class Configuration
      */
     public void configureWorkingDirectory() throws Exception
     {
-        // set default working directory if not set with -C | --cfg
+        // set default working directory if not set with -C | -config
         if (this.workingDirectory == null || this.workingDirectory.length() == 0)
             setWorkingDirectory(getDefaultWorkingDirectory());
 
@@ -495,7 +523,7 @@ public class Configuration
     {
         // generate-commandline
         String opts;
-        String exec = context.cfg.getExecutablePath();
+        String exec = context.cfg.getExecutablePath(true);
         String jar = "";
 
         Configuration cc = context.cfg;
@@ -893,26 +921,23 @@ public class Configuration
     /**
      * Get the path to the executable that runs ELS.
      * <br/>
-     * Depends on the operating system:<br/>
-     * * Linux is rt/bin/java
-     * * Windows is ELS-Navigator.exe
-     * * macOS is an open to ELS-Navigator.app or ELS-Navigator.sh depending on the Preference
+     * Depends on the operating system and foregound/background option.
+     * * Linux and MacOS are ELS-Navigator.sh
+     * * Windows is ELS-Navigator.exe foreground or ELS-Navigator.bat background
      *
-     * @return
+     * @return Full path to executable
      */
-    public String getExecutablePath()
+    public String getExecutablePath(boolean foreground)
     {
         String exePath = getInstalledPath() + System.getProperty("file.separator");
         if (Utils.isOsWindows())
-            exePath += "ELS-Navigator.exe";
-        else if (Utils.isOsMac())
         {
-            if (context.preferences.isMacosLauncher())
-                exePath = "open -F -W -n -a " + getInstalledPath() + "/ELS-Navigator.app --args";
+            if (foreground)
+                exePath += "ELS-Navigator.exe";
             else
-                exePath += "ELS-Navigator.sh";
+                exePath += "ELS-Navigator.bat";
         }
-        else
+        else // Linux and MacOS
             exePath += "ELS-Navigator.sh";
 
         return exePath;
@@ -2013,6 +2038,7 @@ public class Configuration
         //   Z verify connectivity (only)
 
         int index;
+        args = checkForWorkingDirectory(args); // make sure the working directory is defined
         originalArgs = args;
         for (index = 0; index < args.length; ++index)
         {
@@ -2478,7 +2504,7 @@ public class Configuration
                 default:
                     if (StringUtils.isAsciiPrintable(args[index])) // handle JDK arguments bug
                     {
-                        if (!args[index].endsWith(".exe") && !args[index].endsWith(".app"))
+                        if (!args[index].endsWith(".exe"))
                         {
                             context.fault = true;
                             throw new MungeException(context.cfg.gs("Cfg.error.unknown.option") + args[index]);

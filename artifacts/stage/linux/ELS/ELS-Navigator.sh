@@ -3,16 +3,9 @@
 # It is used by processes in ELS.
 # It is replaced during updates.
 
-base=`dirname $0`
-if [ "$base" = "." ]; then
-    base=$PWD
-fi
-cd "$base"
+pushd $(dirname -- "$0") >/dev/null
+base="$PWD"
+popd >/dev/null
 
-name=`basename $0 .sh`
+"$base/rt/bin/java" -jar "$base/bin/ELS.jar" "$@"
 
-if [ $# -gt 0 ]; then
-    "${base}/rt/bin/java" -jar "${base}/bin/ELS.jar" "$@"
-else
-    "${base}/rt/bin/java" -jar "${base}/bin/ELS.jar" -C "${base}" -n -c Debug -d Debug -F "output/${name}.log"
-fi

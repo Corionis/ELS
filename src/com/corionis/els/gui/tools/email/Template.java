@@ -143,6 +143,7 @@ public class Template
      * Substitutes any embedded variables if values are available.
      *
      * @param raw String of unformatted text
+     * @param repo Repository of recipient
      * @return Formatted text
      */
     public String getFormattedText(String raw, Repository repo)

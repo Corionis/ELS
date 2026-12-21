@@ -47,11 +47,13 @@ public class Settings extends JDialog
             public void actionPerformed(ActionEvent actionEvent)
             {
                 context.preferences.setLookAndFeel(laf);
+
                 textFieldAccentColor.setText(context.preferences.getAccentColor());
                 scaleCheckBox.setSelected(!context.preferences.isBinaryScale());
                 roundedCheckBox.setSelected(context.preferences.isRoundedEdges());
                 showArrowsCheckBox.setSelected(context.preferences.isShowArrows());
                 showMnemonicsCheckBox.setSelected(context.preferences.isShowMnemonics());
+
                 updateLookAndFeel(null);
                 refreshLookAndFeel(context.preferences.getLookAndFeel());
 
@@ -157,6 +159,7 @@ public class Settings extends JDialog
             {
                 if (actionEvent.getActionCommand().equals("comboBoxChanged"))
                 {
+
                     context.mainFrame.setBrowserTabs(tabPlacementComboBox.getSelectedIndex());
                     context.browser.refreshAll();
                 }
@@ -246,6 +249,7 @@ public class Settings extends JDialog
             FlatLaf.setup(lafClass.newInstance());
             FlatLaf.updateUI();
             context.mainFrame.panelToolbar.setBackground(context.mainFrame.menuToolbar.getBackground());
+            context.mainFrame.setBrowserTabs(tabPlacementComboBox.getSelectedIndex());
         }
         catch (Exception ex)
         {
@@ -319,7 +323,6 @@ public class Settings extends JDialog
         showGettingStartedCheckBox.setSelected(context.preferences.isShowGettingStarted());
         usersCheckBox.setSelected(context.preferences.isUsersEnabled());
         uselastPubSubCheckBox.setSelected(context.preferences.isUseLastPublisherSubscriber());
-        macosLauncherCheckBox.setSelected(context.preferences.isMacosLauncher());
 
         // appearance
         lookFeelComboBox.setAutoscrolls(true);
@@ -375,12 +378,6 @@ public class Settings extends JDialog
         tabPlacementComboBox.addItem(context.cfg.gs("Settings.tabPlacement.right"));
         tabPlacementComboBox.setSelectedIndex(context.preferences.getTabPlacementIndex());
         tooltipLargeTableCheckBox.setSelected(context.preferences.isTooltipsLargeTables());
-
-        if (!Utils.isOsMac())
-        {
-            macosLauncherLabel.setVisible(false);
-            macosLauncherCheckBox.setVisible(false);
-        }
     }
 
     private boolean setPreferences()
@@ -416,7 +413,6 @@ public class Settings extends JDialog
         context.preferences.setShowGettingStarted(showGettingStartedCheckBox.isSelected());
         context.preferences.setUsersEnabled(usersCheckBox.isSelected());
         context.preferences.setUseLastPublisherSubscriber(uselastPubSubCheckBox.isSelected());
-        context.preferences.setMacosLauncher(macosLauncherCheckBox.isSelected());
 
         // appearance
         context.preferences.setLookAndFeel(lookFeelComboBox.getSelectedIndex());
@@ -508,8 +504,6 @@ public class Settings extends JDialog
         usersCheckBox = new JCheckBox();
         useLastPubSubLabel = new JLabel();
         uselastPubSubCheckBox = new JCheckBox();
-        macosLauncherLabel = new JLabel();
-        macosLauncherCheckBox = new JCheckBox();
         apperancePanel = new JPanel();
         lookFeelLabel = new JLabel();
         lookFeelComboBox = new JComboBox<>();
@@ -594,9 +588,9 @@ public class Settings extends JDialog
                     {
                         generalPanel.setLayout(new GridBagLayout());
                         ((GridBagLayout)generalPanel.getLayout()).columnWidths = new int[] {0, 0, 0};
-                        ((GridBagLayout)generalPanel.getLayout()).rowHeights = new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+                        ((GridBagLayout)generalPanel.getLayout()).rowHeights = new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0};
                         ((GridBagLayout)generalPanel.getLayout()).columnWeights = new double[] {0.0, 0.0, 1.0E-4};
-                        ((GridBagLayout)generalPanel.getLayout()).rowWeights = new double[] {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0E-4};
+                        ((GridBagLayout)generalPanel.getLayout()).rowWeights = new double[] {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0E-4};
 
                         //---- showDefaultDryrunLabel ----
                         showDefaultDryrunLabel.setText(context.cfg.gs("Settings.default.dry.runLabel.text"));
@@ -689,23 +683,11 @@ public class Settings extends JDialog
                         useLastPubSubLabel.setText(context.cfg.gs("Settings.useLastPubSubLabel.text"));
                         generalPanel.add(useLastPubSubLabel, new GridBagConstraints(0, 7, 1, 1, 0.0, 0.0,
                             GridBagConstraints.CENTER, GridBagConstraints.BOTH,
-                            new Insets(0, 8, 20, 24), 0, 0));
+                            new Insets(0, 8, 0, 24), 0, 0));
 
                         //---- uselastPubSubCheckBox ----
                         uselastPubSubCheckBox.setToolTipText(context.cfg.gs("Settings.uselastPubSubCheckBox.toolTipText"));
                         generalPanel.add(uselastPubSubCheckBox, new GridBagConstraints(1, 7, 1, 1, 0.0, 0.0,
-                            GridBagConstraints.CENTER, GridBagConstraints.BOTH,
-                            new Insets(0, 0, 20, 0), 0, 0));
-
-                        //---- macosLauncherLabel ----
-                        macosLauncherLabel.setText(context.cfg.gs("Settings.macosLauncherLabel.text"));
-                        generalPanel.add(macosLauncherLabel, new GridBagConstraints(0, 8, 1, 1, 0.0, 0.0,
-                            GridBagConstraints.CENTER, GridBagConstraints.BOTH,
-                            new Insets(0, 8, 0, 5), 0, 0));
-
-                        //---- macosLauncherCheckBox ----
-                        macosLauncherCheckBox.setToolTipText("Uncheck to use ELS-Navigator.sh script internally and for shortcuts");
-                        generalPanel.add(macosLauncherCheckBox, new GridBagConstraints(1, 8, 1, 1, 0.0, 0.0,
                             GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                             new Insets(0, 0, 0, 0), 0, 0));
                     }
@@ -1066,8 +1048,6 @@ public class Settings extends JDialog
     private JCheckBox usersCheckBox;
     private JLabel useLastPubSubLabel;
     private JCheckBox uselastPubSubCheckBox;
-    private JLabel macosLauncherLabel;
-    private JCheckBox macosLauncherCheckBox;
     private JPanel apperancePanel;
     private JLabel lookFeelLabel;
     private JComboBox<String> lookFeelComboBox;

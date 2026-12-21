@@ -58,7 +58,12 @@ public class GuiLogAppender extends AbstractAppender
 
     private void appendGuiLogs(String line)
     {
-        context.mainFrame.textAreaLog.append(line);
+        try
+        {
+            context.mainFrame.textAreaLog.append(line);
+        }
+        catch (Exception ex)
+        { /* ignore minor GUI timing issue */ }
     }
 
     @PluginFactory

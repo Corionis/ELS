@@ -42,7 +42,6 @@ public class LibrariesUI
     public ConfigModel configModel;
     private Context context;
     private int currentConfigIndex = -1;
-    private Grants currentGrants = null;
     private LibraryMapping currentLibrary = null;
     private int currentLibraryIndex = 0;
     private int currentLocationIndex = 0;
@@ -1921,6 +1920,18 @@ public class LibrariesUI
             break;
         }
         return path;
+    }
+
+    public Repository findRepo(String key)
+    {
+        Repository repo = null;
+        if (repositories == null)
+            getRepositories();
+        if (repositories != null)
+        {
+            repo = repositories.findRepo(context, key);
+        }
+        return repo;
     }
 
     public void genericAction(ActionEvent e)

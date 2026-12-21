@@ -58,6 +58,7 @@ public class EmailHandler extends Thread
 {
     // GMail : https://developers.google.com/identity/protocols/oauth2/
     private final String GOOGLE_CLIENT_ID = "863161091698-hj38ceukvile50k4qruj0p6mdjith5l8.apps.googleusercontent.com";
+    private final String GOOGLE_CLIENT_SECRET = "does not work, removed for security";
 
     // Outlook : https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc
     private final String OUTLOOK_CLIENT_ID = "28d6da7f-9a7c-4cea-aea5-73b9c59c7a15";
@@ -1237,7 +1238,7 @@ public class EmailHandler extends Thread
             case "GMail":
                 // https://cloud.google.com/iam/docs/reference/sts/rest/v1/TopLevel/token#response-body
                 parameters.put("client_id", GOOGLE_CLIENT_ID);
-                //parameters.put("client_secret", GOOGLE_CLIENT_SECRET);
+                parameters.put("client_secret", GOOGLE_CLIENT_SECRET);
                 parameters.put("grant_type", "authorization_code");
                 parameters.put("code", authToken);
                 parameters.put("access_type", "offline");

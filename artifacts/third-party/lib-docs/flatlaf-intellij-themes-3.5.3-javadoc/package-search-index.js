@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.formdev.flatlaf.intellijthemes"},{"l":"com.formdev.flatlaf.intellijthemes.materialthemeuilite"}]

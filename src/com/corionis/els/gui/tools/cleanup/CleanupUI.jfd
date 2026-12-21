@@ -60,7 +60,7 @@ new FormModel {
 							} )
 							add( new FormComponent( "javax.swing.JButton" ) {
 								name: "buttonRun"
-								"text": new FormMessage( null, "CleanupUI.buttonRun.text" )
+								"text": new FormMessage( null, "Z.run.ellipsis" )
 								"mnemonic": new FormMessage( null, "CleanupUI.buttonRun.mnemonic" )
 								"toolTipText": new FormMessage( null, "CleanupUI.buttonRun.toolTipText" )
 								addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "actionRunClicked", true ) )
@@ -172,7 +172,7 @@ new FormModel {
 					"value": "Center"
 				} )
 				add( new FormContainer( "javax.swing.JPanel", new FormLayoutManager( class java.awt.GridBagLayout ) {
-					"$columnSpecs": "0:1.0, 80, 80"
+					"$columnSpecs": "0:1.0, 0, 0, 80, 80"
 					"$rowSpecs": "0"
 					"$hGap": 5
 					"$vGap": 5
@@ -186,6 +186,22 @@ new FormModel {
 						}
 					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) )
 					add( new FormComponent( "javax.swing.JButton" ) {
+						name: "applyButton"
+						"text": new FormMessage( null, "Z.apply" )
+						"toolTipText": new FormMessage( null, "Z.apply.tooltip" )
+						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "actionApplyClicked", true ) )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+						"gridx": 1
+					} )
+					add( new FormComponent( "com.jformdesigner.designer.wrapper.HSpacer" ) {
+						name: "hSpacerBeforeSave"
+						"maximumSize": new java.awt.Dimension( 22, 6 )
+						"minimumSize": new java.awt.Dimension( 22, 6 )
+						"preferredSize": new java.awt.Dimension( 22, 6 )
+					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
+						"gridx": 2
+					} )
+					add( new FormComponent( "javax.swing.JButton" ) {
 						name: "saveButton"
 						"text": new FormMessage( null, "CleanupUI.saveButton.text" )
 						"toolTipText": new FormMessage( null, "CleanupUI.button.save.toolTipText" )
@@ -195,7 +211,7 @@ new FormModel {
 						}
 						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "actionSaveClicked", true ) )
 					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
-						"gridx": 1
+						"gridx": 3
 						"gridy": 0
 					} )
 					add( new FormComponent( "javax.swing.JButton" ) {
@@ -205,7 +221,7 @@ new FormModel {
 						"mnemonic": 76
 						addEvent( new FormEvent( "java.awt.event.ActionListener", "actionPerformed", "actionCancelClicked", true ) )
 					}, new FormLayoutConstraints( class com.jformdesigner.runtime.GridBagConstraintsEx ) {
-						"gridx": 2
+						"gridx": 4
 						"gridy": 0
 					} )
 				}, new FormLayoutConstraints( class java.lang.String ) {

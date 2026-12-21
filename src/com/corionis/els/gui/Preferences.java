@@ -1455,11 +1455,6 @@ public class Preferences implements Serializable
         return lookAndFeelInitialized;
     }
 
-    public boolean isMacosLauncher()
-    {
-        return macosLauncher;
-    }
-
     public boolean isPreserveFileTimes()
     {
         return preserveFileTimes;

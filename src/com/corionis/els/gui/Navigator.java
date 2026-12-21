@@ -353,7 +353,10 @@ public class Navigator
             {
                 remote = ((user != null) ? " : " : "") + (context.cfg.isRemoteSubscriber() ?
                         context.cfg.gs("Z.remote.uppercase").trim() : context.cfg.gs("Z.local.uppercase").trim());
+                context.mainFrame.labelUserToolbar.setToolTipText(context.cfg.gs("Navigator.labelUserToolbar.toolTipText"));
             }
+            else
+                context.mainFrame.labelUserToolbar.setToolTipText(context.cfg.gs("Navigator.labelUserToolbar.only.user.toolTipText"));
             text = name + remote;
         }
         else
@@ -368,6 +371,7 @@ public class Navigator
             {
                 text = "";
             }
+            context.mainFrame.labelUserToolbar.setToolTipText(context.cfg.gs("Navigator.labelUserToolbar.no.user.toolTipText"));
         }
         if (!text.isEmpty())
         {
@@ -901,6 +905,19 @@ public class Navigator
                             displayConnection();
                             context.browser.loadCollectionTree(context.mainFrame.treeCollectionOne, context.publisherRepo, false);
                             context.browser.loadSystemTree(context.mainFrame.treeSystemOne, context.publisherRepo, false);
+                            int count;
+                            int tab = context.mainFrame.tabbedPaneBrowserOne.getSelectedIndex();
+                            if (tab == 0)
+                                count = context.mainFrame.tableCollectionOne.getRowCount();
+                            else
+                                count = context.mainFrame.tableSystemOne.getRowCount();
+                            if (count == 0)
+                                context.mainFrame.labelStatusLeft.setText("<html><body>&nbsp;</body></html>");
+                            else
+                                context.mainFrame.labelStatusLeft.setText(Utils.formatInteger(count) + " " +
+                                        context.cfg.gs("Z.publisher") +
+                                        (count > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
+
                             setQuitTerminateVisibility();
                             context.libraries.loadConfigurations();
                             setControls();
@@ -1392,6 +1409,19 @@ public class Navigator
                                     context.libraries.loadConfigurations();
                                     context.browser.loadCollectionTree(context.mainFrame.treeCollectionTwo, context.subscriberRepo, context.preferences.isLastSubscriberIsRemote());
                                     context.browser.loadSystemTree(context.mainFrame.treeSystemTwo, context.subscriberRepo, context.preferences.isLastSubscriberIsRemote());
+                                    int count;
+                                    int tab = context.mainFrame.tabbedPaneBrowserTwo.getSelectedIndex();
+                                    if (tab == 0)
+                                        count = context.mainFrame.tableCollectionTwo.getRowCount();
+                                    else
+                                        count = context.mainFrame.tableSystemTwo.getRowCount();
+                                    if (count == 0)
+                                        context.mainFrame.labelStatusRight.setText("<html><body>&nbsp;</body></html>");
+                                    else
+                                        context.mainFrame.labelStatusRight.setText(Utils.formatInteger(count) + " " +
+                                                context.cfg.gs("Z.subscriber") +
+                                                (count > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
+
                                     context.mainFrame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                                     setControls();
 
@@ -1884,6 +1914,7 @@ public class Navigator
                     displayConnection();
                     setQuitTerminateVisibility();
                     context.libraries.loadConfigurations();
+                    context.mainFrame.labelStatusLeft.setText("<html><body>&nbsp;</body></html>");
 
                     checkForHints();
                     if (dialogHints != null && dialogHints.isVisible())
@@ -1910,6 +1941,7 @@ public class Navigator
                     if (dialogHints != null && dialogHints.isVisible())
                         dialogHints.refresh();
                 }
+                context.mainFrame.labelStatusRight.setText("<html><body>&nbsp;</body></html>");
             }
         });
 
@@ -3209,6 +3241,22 @@ public class Navigator
             }
         });
 
+        // --- Reset dialogs to here; Helpful if monitor setup changes
+        context.mainFrame.menuItemResetDialogs.addActionListener(new AbstractAction()
+        {
+            @Override
+            public void actionPerformed(ActionEvent actionEvent)
+            {
+                int r = JOptionPane.showConfirmDialog(context.mainFrame,
+                        context.cfg.gs("Z.are.you.sure"),
+                        context.cfg.getNavigatorName(), JOptionPane.YES_NO_OPTION);
+                if (r == JOptionPane.YES_OPTION)
+                {
+                    context.navigator.resetDialogPositions();
+                }
+            }
+        });
+
         // --- Split Horizontal
         context.mainFrame.menuItemSplitHorizontal.addActionListener(new AbstractAction()
         {
@@ -3822,6 +3870,10 @@ public class Navigator
                     context.mainFrame.menuSystem.setVisible(false);
                     context.mainFrame.menuWindows.setVisible(false);
 
+                    context.mainFrame.menuItemControls.setVisible(false);
+                    context.mainFrame.menuItemGettingStarted.setVisible(false);
+                    Component comp = context.mainFrame.menuHelp.getMenuComponent(1);
+                    comp.setVisible(false);
                     context.mainFrame.menuItemUpdates.setVisible(false);
 
                     worker.addPropertyChangeListener(new PropertyChangeListener()
@@ -4199,6 +4251,31 @@ public class Navigator
                 path = Utils.unpipe(path, repo.getSeparator());
         }
         return path;
+    }
+
+    /**
+     * Reset all dialog positions to "here"
+     */
+    void resetDialogPositions()
+    {
+        context.preferences.setBookmarksXpos(-1);
+        context.preferences.setDirectoryPickerXpos(-1);
+        context.preferences.setEmailInviteXpos(-1);
+        context.preferences.setEmailTemplatesXpos(-1);
+        context.preferences.setFileEditorXpos(-1);
+        context.preferences.setHelpXpos(-1);
+        context.preferences.setHintsXpos(-1);
+        context.preferences.setJobsXpos(-1);
+        context.preferences.setProgressXpos(-1);
+        context.preferences.setToolsArchiverXpos(-1);
+        context.preferences.setToolsCleanupXpos(-1);
+        context.preferences.setToolsDuplicateFinderXpos(-1);
+        context.preferences.setToolsEmailXpos(-1);
+        context.preferences.setToolsEmptyDirectoryFinderXpos(-1);
+        context.preferences.setToolsJunkRemoverXpos(-1);
+        context.preferences.setToolsOperationsXpos(-1);
+        context.preferences.setToolsRenamerXpos(-1);
+        context.preferences.setToolsSleepXpos(-1);
     }
 
     /**

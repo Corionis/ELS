@@ -6,6 +6,9 @@
       <root url="jar://$PROJECT_DIR$/lib/commons-compress-1.27.1.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/commons-io-2.18.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/commons-lang3-3.17.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/flatlaf-3.8.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/flatlaf-extras-3.8.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/flatlaf-intellij-themes-3.8.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/gson-2.11.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/guava-33.3.1-jre.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/jakarta.activation-api-2.1.3.jar!/" />
@@ -24,14 +27,11 @@
       <root url="jar://$PROJECT_DIR$/lib/sshd-core-2.14.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/sshd-mina-2.14.0.jar!/" />
       <root url="jar://$PROJECT_DIR$/lib/sshd-sftp-2.14.0.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/flatlaf-3.7.2.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/flatlaf-extras-3.7.2.jar!/" />
-      <root url="jar://$PROJECT_DIR$/lib/flatlaf-intellij-themes-3.7.2.jar!/" />
     </CLASSES>
     <JAVADOC>
-      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-3.5.3-javadoc" />
-      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-extras-3.5.3-javadoc" />
-      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-intellij-themes-3.5.3-javadoc" />
+      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-3.8-javadoc" />
+      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-extras-3.8-javadoc" />
+      <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/flatlaf-intellij-themes-3.8-javadoc" />
       <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/gson-2.11.0-javadoc" />
       <root url="file://$PROJECT_DIR$/artifacts/third-party/lib-docs/sshd-sftp-2.14.0-javadoc" />
     </JAVADOC>

@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.formdev.flatlaf.extras"},{"l":"com.formdev.flatlaf.extras.components"}]

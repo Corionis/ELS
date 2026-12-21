@@ -210,11 +210,11 @@ public class Generator
                             shellLink.getHeader().setIconIndex(0);
 
                             // remove exec name from beginning of commandLine
-                            String exec = context.cfg.getExecutablePath();
+                            String exec = context.cfg.getExecutablePath(dialog.isBackgroundSet());
                             commandLine = commandLine.substring(exec.length()).trim();
                             shellLink.setCMDArgs(commandLine);
 
-                            Path target = Paths.get(context.cfg.getExecutablePath()).toAbsolutePath().normalize();
+                            Path target = Paths.get(context.cfg.getExecutablePath(dialog.isBackgroundSet())).toAbsolutePath().normalize();
                             String root = target.getRoot().toString();
 
                             String pathNoRoot = target.subpath(0, target.getNameCount()).toString();
@@ -266,7 +266,7 @@ public class Generator
     {
         // generate-commandline
         boolean glo = context.preferences.isGenerateLongOptions();
-        String exec = context.cfg.getExecutablePath();
+        String exec = context.cfg.getExecutablePath(foreground);
         String jar = ""; //(Utils.isOsLinux() ? context.cfg.getElsJar() : "");
         String opts = ((Job) tool).generateCommandLineJob(dryRun);
         if (foreground)
@@ -298,7 +298,7 @@ public class Generator
     public void showDialog(JDialog owner, AbstractTool tool, String configName)
     {
         context.mainFrame.labelStatusMiddle.setText("");
-        String messasge = "<html><body>" + context.cfg.gs((fileGenerate ? "Generator.generate" : "Generator.generate.run")) +
+        String message = "<html><body>" + context.cfg.gs((fileGenerate ? "Generator.generate" : "Generator.generate.run")) +
                 " <b>" + configName + "</b><br/>&nbsp;<br/></body></html>";
 
         // log levels panel
@@ -677,7 +677,7 @@ public class Generator
         }
 
         // show the dialog
-        Object[] params = {messasge, panelLogLevels, panelLogFile, panelDryrun, panelHorizontal1, horizontalLine, panelHorizontal2, panelGenerated, panelActions};
+        Object[] params = {message, panelLogLevels, panelLogFile, panelDryrun, panelHorizontal1, horizontalLine, panelHorizontal2, panelGenerated, panelActions};
         JOptionPane.showMessageDialog((owner == null) ? context.mainFrame.panelMain : owner, params, getTitle(tool), JOptionPane.PLAIN_MESSAGE);
         if (!fileGenerate)
         {

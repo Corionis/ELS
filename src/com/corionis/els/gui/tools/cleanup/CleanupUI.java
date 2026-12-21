@@ -103,6 +103,11 @@ public class CleanupUI extends AbstractToolDialog
         context.mainFrame.labelStatusMiddle.setText("<html><body>&nbsp;</body></html>");
     }
 
+    private void actionApplyClicked(ActionEvent e)
+    {
+        saveConfigurations();
+    }
+
     private void actionCancelClicked(ActionEvent e)
     {
         if (workerRunning && workerTool != null)
@@ -573,6 +578,7 @@ public class CleanupUI extends AbstractToolDialog
                 if (tool.isDataChanged())
                     tool.write();
                 tool.setDataHasChanged(false);
+                configModel.fireTableCellUpdated(i, 1);
             }
 
             // write/update changed Job JSON configuration files
@@ -697,6 +703,8 @@ public class CleanupUI extends AbstractToolDialog
         panelOptionsButtons = new JPanel();
         buttonBar = new JPanel();
         labelStatus = new JLabel();
+        applyButton = new JButton();
+        hSpacerBeforeSave = new JPanel(null);
         saveButton = new JButton();
         cancelButton = new JButton();
 
@@ -766,7 +774,7 @@ public class CleanupUI extends AbstractToolDialog
                         panelTopButtons.add(hSpacerBeforeRun);
 
                         //---- buttonRun ----
-                        buttonRun.setText(context.cfg.gs("CleanupUI.buttonRun.text"));
+                        buttonRun.setText(context.cfg.gs("Z.run.ellipsis"));
                         buttonRun.setMnemonic(context.cfg.gs("CleanupUI.buttonRun.mnemonic").charAt(0));
                         buttonRun.setToolTipText(context.cfg.gs("CleanupUI.buttonRun.toolTipText"));
                         buttonRun.addActionListener(e -> actionRunClicked(e));
@@ -886,9 +894,25 @@ public class CleanupUI extends AbstractToolDialog
             {
                 buttonBar.setBorder(new EmptyBorder(12, 0, 0, 0));
                 buttonBar.setLayout(new GridBagLayout());
-                ((GridBagLayout)buttonBar.getLayout()).columnWidths = new int[] {0, 85, 80};
-                ((GridBagLayout)buttonBar.getLayout()).columnWeights = new double[] {1.0, 0.0, 0.0};
+                ((GridBagLayout)buttonBar.getLayout()).columnWidths = new int[] {0, 0, 0, 85, 80};
+                ((GridBagLayout)buttonBar.getLayout()).columnWeights = new double[] {1.0, 0.0, 0.0, 0.0, 0.0};
                 buttonBar.add(labelStatus, new GridBagConstraints(0, 0, 1, 1, 0.0, 0.0,
+                    GridBagConstraints.CENTER, GridBagConstraints.BOTH,
+                    new Insets(0, 0, 0, 5), 0, 0));
+
+                //---- applyButton ----
+                applyButton.setText(context.cfg.gs("Z.apply"));
+                applyButton.setToolTipText(context.cfg.gs("Z.apply.tooltip"));
+                applyButton.addActionListener(e -> actionApplyClicked(e));
+                buttonBar.add(applyButton, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                    GridBagConstraints.CENTER, GridBagConstraints.BOTH,
+                    new Insets(0, 0, 0, 5), 0, 0));
+
+                //---- hSpacerBeforeSave ----
+                hSpacerBeforeSave.setMaximumSize(new Dimension(22, 6));
+                hSpacerBeforeSave.setMinimumSize(new Dimension(22, 6));
+                hSpacerBeforeSave.setPreferredSize(new Dimension(22, 6));
+                buttonBar.add(hSpacerBeforeSave, new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
                     GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                     new Insets(0, 0, 0, 5), 0, 0));
 
@@ -897,7 +921,7 @@ public class CleanupUI extends AbstractToolDialog
                 saveButton.setToolTipText(context.cfg.gs("CleanupUI.button.save.toolTipText"));
                 saveButton.setMnemonic('S');
                 saveButton.addActionListener(e -> actionSaveClicked(e));
-                buttonBar.add(saveButton, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                buttonBar.add(saveButton, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
                     GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                     new Insets(0, 0, 0, 5), 0, 0));
 
@@ -906,7 +930,7 @@ public class CleanupUI extends AbstractToolDialog
                 cancelButton.setToolTipText(context.cfg.gs("CleanupUI.button.cancel.tooltip"));
                 cancelButton.setMnemonic('L');
                 cancelButton.addActionListener(e -> actionCancelClicked(e));
-                buttonBar.add(cancelButton, new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
+                buttonBar.add(cancelButton, new GridBagConstraints(4, 0, 1, 1, 0.0, 0.0,
                     GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                     new Insets(0, 0, 0, 0), 0, 0));
             }
@@ -942,6 +966,8 @@ public class CleanupUI extends AbstractToolDialog
     private JPanel panelOptionsButtons;
     private JPanel buttonBar;
     public JLabel labelStatus;
+    private JButton applyButton;
+    private JPanel hSpacerBeforeSave;
     public JButton saveButton;
     private JButton cancelButton;
     // JFormDesigner - End of variables declaration  //GEN-END:variables  @formatter:on

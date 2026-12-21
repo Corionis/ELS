@@ -204,8 +204,9 @@ public class ConfigModel extends DefaultTableModel
             AbstractTool tool = (AbstractTool) getValueAt(row, 0);
             if (tool != null && ((AbstractTool) tool).isDataChanged())
                 return "*";
+            else
+                return " ";
         }
-        return null;
     }
 
     /**
@@ -341,6 +342,7 @@ public class ConfigModel extends DefaultTableModel
                     writeJob(job);
                     changed = true;
                     job.setDataHasChanged(false);
+                    fireTableCellUpdated(i, 1);
                 }
             }
 

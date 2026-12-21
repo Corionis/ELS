@@ -145,6 +145,11 @@ public class JunkRemoverUI extends AbstractToolDialog
         }
     }
 
+    private void actionApplyClicked(ActionEvent e)
+    {
+        saveConfigurations();
+    }
+
     private void actionCancelClicked(ActionEvent e)
     {
         if (workerRunning && workerJrt != null)
@@ -745,6 +750,7 @@ public class JunkRemoverUI extends AbstractToolDialog
                 if (tool.isDataChanged())
                     tool.write();
                 tool.setDataHasChanged(false);
+                configModel.fireTableCellUpdated(i, 1);
             }
 
             // write/update changed Job JSON configuration files
@@ -860,6 +866,8 @@ public class JunkRemoverUI extends AbstractToolDialog
         buttonAddRow = new JButton();
         buttonRemoveRow = new JButton();
         buttonBar = new JPanel();
+        applyButton = new JButton();
+        hSpacerBeforeSave = new JPanel(null);
         saveButton = new JButton();
         cancelButton = new JButton();
 
@@ -1051,15 +1059,31 @@ public class JunkRemoverUI extends AbstractToolDialog
             {
                 buttonBar.setBorder(new EmptyBorder(12, 0, 0, 0));
                 buttonBar.setLayout(new GridBagLayout());
-                ((GridBagLayout)buttonBar.getLayout()).columnWidths = new int[] {0, 82, 80};
-                ((GridBagLayout)buttonBar.getLayout()).columnWeights = new double[] {1.0, 0.0, 0.0};
+                ((GridBagLayout)buttonBar.getLayout()).columnWidths = new int[] {0, 0, 0, 82, 80};
+                ((GridBagLayout)buttonBar.getLayout()).columnWeights = new double[] {1.0, 0.0, 0.0, 0.0, 0.0};
+
+                //---- applyButton ----
+                applyButton.setText(context.cfg.gs("Z.apply"));
+                applyButton.setToolTipText(context.cfg.gs("Z.apply.tooltip"));
+                applyButton.addActionListener(e -> actionApplyClicked(e));
+                buttonBar.add(applyButton, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                    GridBagConstraints.CENTER, GridBagConstraints.BOTH,
+                    new Insets(0, 0, 0, 2), 0, 0));
+
+                //---- hSpacerBeforeSave ----
+                hSpacerBeforeSave.setMaximumSize(new Dimension(22, 6));
+                hSpacerBeforeSave.setMinimumSize(new Dimension(22, 6));
+                hSpacerBeforeSave.setPreferredSize(new Dimension(22, 6));
+                buttonBar.add(hSpacerBeforeSave, new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
+                    GridBagConstraints.CENTER, GridBagConstraints.BOTH,
+                    new Insets(0, 0, 0, 2), 0, 0));
 
                 //---- saveButton ----
                 saveButton.setText(context.cfg.gs("Z.save"));
                 saveButton.setToolTipText(context.cfg.gs("Z.save.toolTip.text"));
                 saveButton.setMnemonic(context.cfg.gs("JunkRemover.saveButton.mnemonic").charAt(0));
                 saveButton.addActionListener(e -> actionSaveClicked(e));
-                buttonBar.add(saveButton, new GridBagConstraints(1, 0, 1, 1, 0.0, 0.0,
+                buttonBar.add(saveButton, new GridBagConstraints(3, 0, 1, 1, 0.0, 0.0,
                     GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                     new Insets(0, 0, 0, 2), 0, 0));
 
@@ -1068,7 +1092,7 @@ public class JunkRemoverUI extends AbstractToolDialog
                 cancelButton.setToolTipText(context.cfg.gs("Z.cancel.changes.toolTipText"));
                 cancelButton.setMnemonic(context.cfg.gs("JunkRemover.cancelButton.mnemonic_2").charAt(0));
                 cancelButton.addActionListener(e -> actionCancelClicked(e));
-                buttonBar.add(cancelButton, new GridBagConstraints(2, 0, 1, 1, 0.0, 0.0,
+                buttonBar.add(cancelButton, new GridBagConstraints(4, 0, 1, 1, 0.0, 0.0,
                     GridBagConstraints.CENTER, GridBagConstraints.BOTH,
                     new Insets(0, 0, 0, 0), 0, 0));
             }
@@ -1102,6 +1126,8 @@ public class JunkRemoverUI extends AbstractToolDialog
     public JButton buttonAddRow;
     public JButton buttonRemoveRow;
     public JPanel buttonBar;
+    public JButton applyButton;
+    public JPanel hSpacerBeforeSave;
     public JButton saveButton;
     public JButton cancelButton;
     // JFormDesigner - End of variables declaration  //GEN-END:variables

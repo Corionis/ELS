@@ -640,6 +640,7 @@ public class EmailUI extends AbstractToolDialog
                             buttonAuth.setEnabled(true);
                         else
                             buttonAuth.setEnabled(false);
+                        updateControls();
                         break;
                 }
             }

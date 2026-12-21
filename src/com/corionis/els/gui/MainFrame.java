@@ -33,17 +33,22 @@ import java.awt.event.*;
  *  - FlatLaf Themes: https://github.com/JFormDesigner/FlatLaf/tree/main/flatlaf-intellij-themes <br/>
  *  - FlatLaf Extras: https://github.com/JFormDesigner/FlatLaf/tree/main/flatlaf-extras <br/>
  * <br/>
+ * Downloaded from: <br/>
+ *  - https://central.sonatype.com/artifact/com.formdev/flatlaf <br/>
+ *  - https://central.sonatype.com/artifact/com.formdev/flatlaf-intellij-themes <br/>
+ *  - https://central.sonatype.com/artifact/com.formdev/flatlaf-extras <br/>
+ * <br/>
  * See also: <br/>
- *
- *  Menu icon color:  #3592C4
- *  Menu icon size:   14x14 px
- *  Accent color:     #2675BF  see Preferences
- *
- *  Icon source:  https://www.iconsdb.com
- *
- *  SVG:  https://freesvgicons.com/
- *
- *  Themes:  https://github.com/JFormDesigner/FlatLaf/tree/main/flatlaf-intellij-themes#themes
+ * <br/>
+ *  Menu icon color:  #3592C4 <br/>
+ *  Menu icon size:   14x14 px <br/>
+ *  Accent color:     #2675BF  see Preferences <br/>
+ * <br/>
+ *  Icon source:  https://www.iconsdb.com <br/>
+ * <br/>
+ *  SVG:  https://freesvgicons.com/ <br/>
+ * <br/>
+ *  Themes:  https://github.com/JFormDesigner/FlatLaf/tree/main/flatlaf-intellij-themes#themes <br/>
  *
  */
 public class MainFrame extends JFrame
@@ -422,9 +427,12 @@ public class MainFrame extends JFrame
                     size = tableCollectionOne.getRowCount();
                 else
                     size = tableSystemOne.getRowCount();
-                labelStatusLeft.setText(Utils.formatInteger(size) + " " +
-                        context.cfg.gs("Z.publisher") +
-                        (size > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
+                if (size == 0)
+                    labelStatusLeft.setText("<html><body>&nbsp;</body></html>");
+                else
+                    labelStatusLeft.setText(Utils.formatInteger(size) + " " +
+                            context.cfg.gs("Z.publisher") +
+                            (size > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
             }
             else
                 labelStatusLeft.setText("<html><body>&nbsp;</body></html>");
@@ -438,9 +446,12 @@ public class MainFrame extends JFrame
                     size = tableCollectionTwo.getRowCount();
                 else
                     size = tableSystemTwo.getRowCount();
-                labelStatusRight.setText(Utils.formatInteger(size) + " " +
-                        context.cfg.gs("Z.subscriber") +
-                        (size > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
+                if (size == 0)
+                    labelStatusRight.setText("<html><body>&nbsp;</body></html>");
+                else
+                    labelStatusRight.setText(Utils.formatInteger(size) + " " +
+                            context.cfg.gs("Z.subscriber") +
+                            (size > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
             }
             else
                 labelStatusRight.setText("<html><body>&nbsp;</body></html>");
@@ -541,10 +552,10 @@ public class MainFrame extends JFrame
         menuItemJobsManage = new JMenuItem();
         menuSystem = new JMenu();
         menuItemHints = new JMenuItem();
-        menuItemAuthKeys = new JMenuItem();
-        menuItemHintKeys = new JMenuItem();
         menuItemBlacklist = new JMenuItem();
         menuItemWhitelist = new JMenuItem();
+        menuItemAuthKeys = new JMenuItem();
+        menuItemHintKeys = new JMenuItem();
         menuItemEmail = new JMenuItem();
         menuItemTemplates = new JMenuItem();
         menuItemSettings = new JMenuItem();
@@ -552,6 +563,7 @@ public class MainFrame extends JFrame
         menuItemMaximize = new JMenuItem();
         menuItemMinimize = new JMenuItem();
         menuItemRestore = new JMenuItem();
+        menuItemResetDialogs = new JMenuItem();
         menuItemSplitHorizontal = new JMenuItem();
         menuItemSplitVertical = new JMenuItem();
         menuHelp = new JMenu();
@@ -1163,19 +1175,6 @@ public class MainFrame extends JFrame
                 menuSystem.add(menuItemHints);
                 menuSystem.addSeparator();
 
-                //---- menuItemAuthKeys ----
-                menuItemAuthKeys.setText(context.cfg.gs("Navigator.menuItemAuthKeys.text"));
-                menuItemAuthKeys.setMnemonic(context.cfg.gs("Navigator.menuItemAuthKeys.mnemonic").charAt(0));
-                menuItemAuthKeys.setIcon(new ImageIcon(getClass().getResource("/auth-keys.png")));
-                menuSystem.add(menuItemAuthKeys);
-
-                //---- menuItemHintKeys ----
-                menuItemHintKeys.setText(context.cfg.gs("Navigator.menuItemHintKeys.text"));
-                menuItemHintKeys.setMnemonic(context.cfg.gs("Navigator.menuItemHintKeys.mnemonic_2").charAt(0));
-                menuItemHintKeys.setIcon(new ImageIcon(getClass().getResource("/hint-keys.png")));
-                menuSystem.add(menuItemHintKeys);
-                menuSystem.addSeparator();
-
                 //---- menuItemBlacklist ----
                 menuItemBlacklist.setText(context.cfg.gs("Navigator.menuItemBlacklist.text"));
                 menuItemBlacklist.setMnemonic(context.cfg.gs("Navigator.menuItemBlacklist.mnemonic").charAt(0));
@@ -1187,6 +1186,19 @@ public class MainFrame extends JFrame
                 menuItemWhitelist.setMnemonic(context.cfg.gs("Navigator.menuItemWhitelist.mnemonic").charAt(0));
                 menuItemWhitelist.setIcon(new ImageIcon(getClass().getResource("/whitelist.png")));
                 menuSystem.add(menuItemWhitelist);
+                menuSystem.addSeparator();
+
+                //---- menuItemAuthKeys ----
+                menuItemAuthKeys.setText(context.cfg.gs("Navigator.menuItemAuthKeys.text"));
+                menuItemAuthKeys.setMnemonic(context.cfg.gs("Navigator.menuItemAuthKeys.mnemonic").charAt(0));
+                menuItemAuthKeys.setIcon(new ImageIcon(getClass().getResource("/auth-keys.png")));
+                menuSystem.add(menuItemAuthKeys);
+
+                //---- menuItemHintKeys ----
+                menuItemHintKeys.setText(context.cfg.gs("Navigator.menuItemHintKeys.text"));
+                menuItemHintKeys.setMnemonic(context.cfg.gs("Navigator.menuItemHintKeys.mnemonic_2").charAt(0));
+                menuItemHintKeys.setIcon(new ImageIcon(getClass().getResource("/hint-keys.png")));
+                menuSystem.add(menuItemHintKeys);
                 menuSystem.addSeparator();
 
                 //---- menuItemEmail ----
@@ -1231,6 +1243,13 @@ public class MainFrame extends JFrame
                 menuItemRestore.setMnemonic(context.cfg.gs("Navigator.menu.Restore.mnemonic").charAt(0));
                 menuItemRestore.setIcon(new ImageIcon(getClass().getResource("/restore.png")));
                 menuWindows.add(menuItemRestore);
+                menuWindows.addSeparator();
+
+                //---- menuItemResetDialogs ----
+                menuItemResetDialogs.setText(context.cfg.gs("Navigator.menuItemResetDialogs.text"));
+                menuItemResetDialogs.setToolTipText(context.cfg.gs("Navigator.menuItemResetDialogs.toolTipText"));
+                menuItemResetDialogs.setIcon(new ImageIcon(getClass().getResource("/center.png")));
+                menuWindows.add(menuItemResetDialogs);
                 menuWindows.addSeparator();
 
                 //---- menuItemSplitHorizontal ----
@@ -3292,10 +3311,10 @@ public class MainFrame extends JFrame
     public JMenuItem menuItemJobsManage;
     public JMenu menuSystem;
     public JMenuItem menuItemHints;
-    public JMenuItem menuItemAuthKeys;
-    public JMenuItem menuItemHintKeys;
     public JMenuItem menuItemBlacklist;
     public JMenuItem menuItemWhitelist;
+    public JMenuItem menuItemAuthKeys;
+    public JMenuItem menuItemHintKeys;
     public JMenuItem menuItemEmail;
     public JMenuItem menuItemTemplates;
     public JMenuItem menuItemSettings;
@@ -3303,6 +3322,7 @@ public class MainFrame extends JFrame
     public JMenuItem menuItemMaximize;
     public JMenuItem menuItemMinimize;
     public JMenuItem menuItemRestore;
+    public JMenuItem menuItemResetDialogs;
     public JMenuItem menuItemSplitHorizontal;
     public JMenuItem menuItemSplitVertical;
     public JMenu menuHelp;

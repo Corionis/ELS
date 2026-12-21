@@ -2200,21 +2200,6 @@ new FormModel {
 						name: "separatorHints"
 					} )
 					add( new FormComponent( "javax.swing.JMenuItem" ) {
-						name: "menuItemAuthKeys"
-						"text": new FormMessage( null, "Navigator.menuItemAuthKeys.text" )
-						"mnemonic": new FormMessage( null, "Navigator.menuItemAuthKeys.mnemonic" )
-						"icon": new com.jformdesigner.model.SwingIcon( 0, "/auth-keys.png" )
-					} )
-					add( new FormComponent( "javax.swing.JMenuItem" ) {
-						name: "menuItemHintKeys"
-						"text": new FormMessage( null, "Navigator.menuItemHintKeys.text" )
-						"mnemonic": new FormMessage( null, "Navigator.menuItemHintKeys.mnemonic_2" )
-						"icon": new com.jformdesigner.model.SwingIcon( 0, "/hint-keys.png" )
-					} )
-					add( new FormComponent( "javax.swing.JPopupMenu$Separator" ) {
-						name: "separatorLists"
-					} )
-					add( new FormComponent( "javax.swing.JMenuItem" ) {
 						name: "menuItemBlacklist"
 						"text": new FormMessage( null, "Navigator.menuItemBlacklist.text" )
 						"mnemonic": new FormMessage( null, "Navigator.menuItemBlacklist.mnemonic" )
@@ -2225,6 +2210,21 @@ new FormModel {
 						"text": new FormMessage( null, "Navigator.menuItemWhitelist.text" )
 						"mnemonic": new FormMessage( null, "Navigator.menuItemWhitelist.mnemonic" )
 						"icon": new com.jformdesigner.model.SwingIcon( 0, "/whitelist.png" )
+					} )
+					add( new FormComponent( "javax.swing.JPopupMenu$Separator" ) {
+						name: "separatorLists"
+					} )
+					add( new FormComponent( "javax.swing.JMenuItem" ) {
+						name: "menuItemAuthKeys"
+						"text": new FormMessage( null, "Navigator.menuItemAuthKeys.text" )
+						"mnemonic": new FormMessage( null, "Navigator.menuItemAuthKeys.mnemonic" )
+						"icon": new com.jformdesigner.model.SwingIcon( 0, "/auth-keys.png" )
+					} )
+					add( new FormComponent( "javax.swing.JMenuItem" ) {
+						name: "menuItemHintKeys"
+						"text": new FormMessage( null, "Navigator.menuItemHintKeys.text" )
+						"mnemonic": new FormMessage( null, "Navigator.menuItemHintKeys.mnemonic_2" )
+						"icon": new com.jformdesigner.model.SwingIcon( 0, "/hint-keys.png" )
 					} )
 					add( new FormComponent( "javax.swing.JPopupMenu$Separator" ) {
 						name: "separatorSettings"
@@ -2271,6 +2271,15 @@ new FormModel {
 						"text": new FormMessage( null, "Navigator.menu.Restore.text" )
 						"mnemonic": new FormMessage( null, "Navigator.menu.Restore.mnemonic" )
 						"icon": new com.jformdesigner.model.SwingIcon( 0, "/restore.png" )
+					} )
+					add( new FormComponent( "javax.swing.JPopupMenu$Separator" ) {
+						name: "separator2"
+					} )
+					add( new FormComponent( "javax.swing.JMenuItem" ) {
+						name: "menuItemResetDialogs"
+						"text": new FormMessage( null, "Navigator.menuItemResetDialogs.text" )
+						"toolTipText": new FormMessage( null, "Navigator.menuItemResetDialogs.toolTipText" )
+						"icon": new com.jformdesigner.model.SwingIcon( 0, "/center.png" )
 					} )
 					add( new FormComponent( "javax.swing.JPopupMenu$Separator" ) {
 						name: "separatorWindows1"

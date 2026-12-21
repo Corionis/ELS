@@ -472,9 +472,12 @@ public class NavTreeNode extends DefaultMutableTreeNode
             if (myStatus != null)
             {
                 int count = getChildCount(false, true);
-                myStatus.setText(Utils.formatInteger(count) + " " +
-                        (myRepo.isPublisher() ? context.cfg.gs("Z.publisher") : context.cfg.gs("Z.subscriber")) +
-                        (count > 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
+                if (count == 0)
+                    myStatus.setText("<html><body>&nbsp;</body></html>");
+                else
+                    myStatus.setText(Utils.formatInteger(count) + " " +
+                            (myRepo.isPublisher() ? context.cfg.gs("Z.publisher") : context.cfg.gs("Z.subscriber")) +
+                            (count != 1 ? context.cfg.gs("NavTreeNode.items") : context.cfg.gs("NavTreeNode.item")));
             }
             NavTreeUserObject tuo = getUserObject();
             if (tuo != null)

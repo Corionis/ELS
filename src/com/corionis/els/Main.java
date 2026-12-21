@@ -88,7 +88,6 @@ public class Main
     {
         this.context = new Context();
         this.context.main = this;
-        this.primaryExecution = true;
         process(args);          // ELS Processor
 
         if (this.context.mainFrame == null && !this.context.cfg.isNavigator() && !this.isListening)

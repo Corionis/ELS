@@ -134,14 +134,24 @@ public class NavTransferHandler extends TransferHandler
         }
 
         // privileges : access
-        String name = "";
-        if (targetNode == null || targetNode.getUserObject() == null || targetNode.getUserObject().getParentLibrary() == null)
-            return false;
-        name = targetNode.getUserObject().getParentLibrary().getUserObject().name;
-        if (targetNode.getMyRepo().isPublisher() && targetNode.getMyTree().getName().contains("Collection") && !context.publisherUser.mayWrite(context.publisherRepo.getLibraries().key, name))
-            return false;
-        if (targetNode.getMyRepo().isSubscriber() && targetNode.getMyTree().getName().contains("Collection") && !context.subscriberUser.mayWrite(context.subscriberRepo.getLibraries().key, name))
-            return false;
+        if (!context.preferences.isUsersEnabled() ||
+                (context.publisherUser != null && context.publisherUser.isAdmin() && targetNode.getMyTree().getName().contains("System")))
+        {
+            // DnD allowed when Users not enabled or for Administrators on the System tabs
+        }
+        else
+        {
+            String name = "";
+            if (targetNode == null || targetNode.getUserObject() == null || targetNode.getUserObject().getParentLibrary() == null)
+                return false;
+            name = targetNode.getUserObject().getParentLibrary().getUserObject().name;
+            if (targetNode.getMyRepo().isPublisher() && targetNode.getMyTree().getName().contains("Collection") &&
+                    !context.publisherUser.mayWrite(context.publisherRepo.getLibraries().key, name))
+                return false;
+            if (targetNode.getMyRepo().isSubscriber() && targetNode.getMyTree().getName().contains("Collection") &&
+                    !context.subscriberUser.mayWrite(context.subscriberRepo.getLibraries().key, name))
+                return false;
+        }
 
         boolean supported = info.isDataFlavorSupported(DataFlavor.javaFileListFlavor);
         return supported;
